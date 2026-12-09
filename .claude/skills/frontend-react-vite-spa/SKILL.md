@@ -1,6 +1,6 @@
 ---
 name: frontend-react-vite-spa
-description: "Use when changing a React + Vite SPA: vite.config, router, import.meta.env, dev proxy, code splitting, SPA fallback, Vitest. Not Next.js -> frontend-react-nextjs. Server state -> frontend-data-fetching-caching."
+description: "Use when changing a React + Vite SPA: vite.config, router, import.meta.env, dev proxy, code splitting, Vitest. Next.js -> frontend-react-nextjs. Server state -> frontend-data-fetching-caching"
 license: Apache-2.0
 metadata:
   version: "1.0.0"

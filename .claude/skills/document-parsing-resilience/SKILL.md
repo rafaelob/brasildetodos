@@ -1,6 +1,6 @@
 ---
 name: document-parsing-resilience
-description: "Use when document parsing fails or lies (\"PDF quebrado\", \"OCR falhou\", empty or partial text, mojibake, mixed scanned pages): per-page parser to OCR ledger. OCR engine choice -> ocr-engine-evaluation. Not PDF editing."
+description: "Use when document parsing fails or lies (\"PDF quebrado\", \"OCR falhou\", empty or partial text, mojibake, mixed scanned pages): parser-to-OCR ledger. OCR engine -> ocr-engine-evaluation. Not PDF editing"
 license: Apache-2.0
 compatibility: Language-agnostic design. Measured examples use Python 3.13 stdlib (codecs, unicodedata, zipfile); parser notes cite pypdf, pdfplumber, PyMuPDF and python-docx official docs.
 metadata:
@@ -22,11 +22,8 @@ deliverable is a per-part ledger, not a string.
 
 | Request | Owner |
 |---|---|
-| The general rule that "found nothing" and "could not look" are different facts | `zero-vs-unknown-semantics` |
-| Screening hostile or untrusted uploads before they reach a parser | `file-ingestion-security-gates` |
 | Editing, assembling, splitting or stamping a PDF as an artifact | `pdf` |
 | Accuracy/completeness gates over an assembled dataset | `data-quality` |
-| Format conversion of structured tabular data (CSV, Parquet, XML) | `data-file-transformation` |
 | Retry, backoff and dead-letter topology of the worker itself | `background-jobs-queues` |
 | Downstream chunking and retrieval of the extracted text | `rag-systems` |
 
@@ -189,9 +186,7 @@ declared-versus-actual charset rules for HTML, XML and CSV.
 
 Quarantine is a state with a record, not a folder where files go to die. Each entry keeps the
 content hash, the detected container, the outcome state, the failing engine and version, and the
-first/last seen timestamps. This is the *parse-outcome* quarantine; the admission-time gate that
-holds files for scanning belongs to `file-ingestion-security-gates`, and a document can pass through
-both for different reasons.
+first/last seen timestamps. This is the *parse-outcome* quarantine; not an admission-time scan gate.
 
 - **Classify before retrying.** `parser_error` and timeouts are transient — retry. `malformed`,
   `encrypted` and `wrong_type` are not: retrying is pure cost, and a retry counter climbing on a
@@ -268,10 +263,8 @@ happily delete every legitimately sparse document in the corpus.
 
 ## Cross-references
 
-`zero-vs-unknown-semantics` (the general absence-vs-unreadable rule this specialises),
-`file-ingestion-security-gates` (screening before the parser), `pdf` (PDF as an artifact),
-`data-quality` (gates over the assembled dataset), `data-file-transformation` (structured tabular
-formats), `background-jobs-queues` (worker retry topology), `rag-systems` (chunking the output),
+`pdf` (PDF as an artifact), `data-quality` (gates over the assembled dataset),
+`background-jobs-queues` (worker retry topology), `rag-systems` (chunking the output),
 `corpus-lineage-provenance` (lineage across the whole corpus).
 
 ## Sources and re-verification
