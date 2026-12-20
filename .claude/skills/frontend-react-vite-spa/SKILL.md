@@ -1,9 +1,9 @@
 ---
 name: frontend-react-vite-spa
-description: "Use when changing a React + Vite SPA: vite.config, router, import.meta.env, dev proxy, code splitting, Vitest. Next.js -> frontend-react-nextjs. Server state -> frontend-data-fetching-caching"
+description: "Use when changing a React + Vite SPA: vite.config, router, import.meta.env, dev proxy, code splitting, Vitest. Server state -> frontend-data-fetching-caching"
 license: Apache-2.0
 metadata:
-  version: "1.0.0"
+  version: "1.0.2"
 ---
 
 # React + Vite SPA engineering
@@ -153,7 +153,7 @@ major against this skill's written-against line.
 
 | Skill | Owns | Load when |
 |---|---|---|
-| `frontend-design` | the visual standard: variant, composition, text budgets | defining or changing how a screen looks |
+| `frontend-design` | the visual direction, composition, slop tells | defining or changing how a screen looks |
 | `accessibility` | accessible interaction: semantics, keyboard, focus, contrast | a UI has a semantic, keyboard or focus barrier |
 | `frontend-delivery-checklist` | the done gate: real browser, states, real backend | a UI change is about to be called done |
 | `testing-e2e-playwright` | browser tests: fixtures, locators, waits | writing or fixing a Playwright test |
